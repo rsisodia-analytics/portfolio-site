@@ -1,63 +1,628 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Name | Data Analyst Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ranoo Sisodia — Data Analyst &amp; Data Engineer</title>
+<meta name="description" content="Ranoo Sisodia — Data Analyst specializing in ETL pipelines, BI dashboards, and predictive modeling for healthcare and finance.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1826;
+    --surface:#152A42;
+    --surface-2:#1C3350;
+    --line:#28405E;
+    --teal:#5EEAD4;
+    --amber:#F0B429;
+    --text:#E8EDF4;
+    --muted:#8FA1B8;
+    --display:'Space Grotesk', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  body.locked{overflow:hidden; height:100vh;}
+
+  ::selection{background:var(--teal); color:var(--bg);}
+
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- Password Gate ---------- */
+  #gate{
+    position:fixed; inset:0; z-index:999;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(94,234,212,0.08), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(240,180,41,0.06), transparent 40%),
+      var(--bg);
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+  }
+  .gate-card{
+    width:100%; max-width:380px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:36px 32px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  }
+  .gate-mark{
+    font-family:var(--mono); font-size:12px; letter-spacing:.18em;
+    color:var(--teal); text-transform:uppercase; margin-bottom:18px;
+  }
+  .gate-card h1{
+    font-family:var(--display); font-size:22px; font-weight:600;
+    margin-bottom:8px;
+  }
+  .gate-card p{
+    color:var(--muted); font-size:14px; margin-bottom:22px;
+  }
+  .gate-card input{
+    width:100%; padding:12px 14px;
+    background:var(--surface-2); border:1px solid var(--line);
+    border-radius:8px; color:var(--text); font-family:var(--mono);
+    font-size:14px; margin-bottom:12px; outline:none;
+  }
+  .gate-card input:focus{border-color:var(--teal);}
+  .gate-card button{
+    width:100%; padding:12px 14px; border:none; border-radius:8px;
+    background:var(--teal); color:#08251F; font-weight:600; font-size:14px;
+    cursor:pointer; font-family:var(--body);
+    transition:transform .15s ease, background .15s ease;
+  }
+  .gate-card button:hover{background:#7FF3DF; transform:translateY(-1px);}
+  .gate-error{
+    color:#F17A7A; font-size:13px; margin-top:12px; height:16px; opacity:0;
+    transition:opacity .2s ease;
+  }
+  .gate-error.show{opacity:1;}
+
+  /* ---------- Site (hidden until unlocked) ---------- */
+  #site{display:none;}
+  #site.revealed{display:block; animation:fadeIn .6s ease;}
+  @keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,24,38,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .logo{
+    font-family:var(--mono); font-weight:600; font-size:15px;
+    letter-spacing:.05em; color:var(--text);
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:8px; height:8px; border-radius:50%; background:var(--teal); box-shadow:0 0 10px var(--teal);}
+  .nav-links{display:flex; gap:28px; font-size:13px; font-family:var(--mono);}
+  .nav-links a{color:var(--muted); transition:color .2s;}
+  .nav-links a:hover{color:var(--teal);}
+  .nav-cta{
+    font-size:13px; font-family:var(--mono); padding:8px 16px;
+    border:1px solid var(--teal); border-radius:6px; color:var(--teal);
+    transition:all .2s;
+  }
+  .nav-cta:hover{background:var(--teal); color:#08251F;}
+  .nav-mobile-hide{display:flex;}
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    padding:100px 0 80px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--amber); margin-bottom:20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:24px; height:1px; background:var(--amber);}
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;
+  }
+  h1.headline{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(32px, 4.4vw, 52px); line-height:1.12; letter-spacing:-.01em;
+    margin-bottom:22px;
+  }
+  h1.headline .accent{color:var(--teal);}
+  .hero-sub{
+    font-size:16px; color:var(--muted); max-width:520px; margin-bottom:32px;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--body); font-weight:600; font-size:14px;
+    padding:13px 22px; border-radius:8px; display:inline-flex; align-items:center; gap:8px;
+    transition:all .2s ease;
+  }
+  .btn-primary{background:var(--teal); color:#08251F;}
+  .btn-primary:hover{background:#7FF3DF; transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--teal); color:var(--teal);}
+
+  /* Signature: live dashboard card */
+  .dash-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:22px; position:relative; overflow:hidden;
+  }
+  .dash-card::before{
+    content:''; position:absolute; top:-40%; right:-20%; width:220px; height:220px;
+    background:radial-gradient(circle, rgba(94,234,212,0.12), transparent 70%);
+  }
+  .dash-head{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:var(--mono); font-size:11px; color:var(--muted); margin-bottom:16px;
+  }
+  .dash-live{display:flex; align-items:center; gap:6px; color:var(--teal);}
+  .dash-live .pulse{width:6px; height:6px; border-radius:50%; background:var(--teal); animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.3;}}
+  .dash-stat-label{font-family:var(--mono); font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; transition:opacity .3s;}
+  .dash-stat-value{font-family:var(--display); font-size:38px; font-weight:700; color:var(--text); margin:4px 0 14px; transition:opacity .3s;}
+  .dash-stat-value .unit{font-size:18px; color:var(--amber); font-weight:600;}
+  svg.spark{width:100%; height:70px; display:block;}
+  .spark path.line{fill:none; stroke:var(--teal); stroke-width:2;}
+  .spark path.area{fill:url(#sparkGrad); opacity:.5;}
+  .dash-footer{
+    display:flex; justify-content:space-between; margin-top:14px;
+    font-family:var(--mono); font-size:10px; color:var(--muted);
+  }
+
+  /* ---------- Section shell ---------- */
+  section{padding:72px 0; border-top:1px solid var(--line);}
+  .sec-head{margin-bottom:44px;}
+  .sec-eyebrow{
+    font-family:var(--mono); font-size:11px; letter-spacing:.15em; text-transform:uppercase;
+    color:var(--teal); margin-bottom:10px;
+  }
+  .sec-title{font-family:var(--display); font-size:clamp(24px,3vw,32px); font-weight:600;}
+
+  /* ---------- About ---------- */
+  .about-body{max-width:760px; font-size:16px; color:#C7D2E1;}
+  .about-body p + p{margin-top:16px;}
+  .about-stats{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:40px;
+  }
+  .stat-box{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:20px;
+  }
+  .stat-box .num{font-family:var(--display); font-size:28px; font-weight:700; color:var(--teal);}
+  .stat-box .lbl{font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:6px; text-transform:uppercase; letter-spacing:.05em;}
+
+  /* ---------- Experience: pipeline timeline ---------- */
+  .pipeline{position:relative; padding-left:28px;}
+  .pipeline::before{
+    content:''; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
+    background:linear-gradient(var(--teal), var(--line));
+  }
+  .stage{position:relative; padding-bottom:44px;}
+  .stage:last-child{padding-bottom:0;}
+  .stage::before{
+    content:''; position:absolute; left:-28px; top:4px; width:14px; height:14px;
+    border-radius:50%; background:var(--bg); border:2px solid var(--teal);
+  }
+  .stage-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:6px;}
+  .stage-role{font-family:var(--display); font-size:19px; font-weight:600;}
+  .stage-org{color:var(--teal); font-weight:500;}
+  .stage-date{font-family:var(--mono); font-size:12px; color:var(--muted);}
+  .stage ul{list-style:none; margin-top:12px;}
+  .stage li{
+    position:relative; padding-left:18px; margin-bottom:8px; color:#C7D2E1; font-size:14.5px;
+  }
+  .stage li::before{content:'—'; position:absolute; left:0; color:var(--muted);}
+
+  /* ---------- Projects ---------- */
+  .projects-grid{display:grid; gap:24px;}
+  .project-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:32px; transition:border-color .2s;
+  }
+  .project-card:hover{border-color:var(--teal);}
+  .project-top{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; margin-bottom:16px; flex-wrap:wrap;}
+  .project-title{font-family:var(--display); font-size:21px; font-weight:600;}
+  .flow{display:flex; flex-wrap:wrap; gap:6px; font-family:var(--mono); font-size:10px;}
+  .flow span{
+    padding:4px 9px; border:1px solid var(--line); border-radius:20px; color:var(--muted);
+    text-transform:uppercase; letter-spacing:.04em;
+  }
+  .flow span.active{border-color:var(--amber); color:var(--amber);}
+  .project-card p.desc{color:#C7D2E1; font-size:14.5px; margin-bottom:16px;}
+  .stack-badges{display:flex; flex-wrap:wrap; gap:8px;}
+  .badge{
+    font-family:var(--mono); font-size:11px; padding:5px 10px; background:var(--surface-2);
+    border-radius:6px; color:var(--teal);
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:28px;}
+  .skill-group h3{
+    font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--amber); margin-bottom:12px;
+  }
+  .skill-tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .skill-tags span{
+    font-size:13px; padding:6px 12px; border:1px solid var(--line); border-radius:6px; color:#C7D2E1;
+  }
+
+  /* ---------- Education ---------- */
+  .edu-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .edu-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    padding:18px; text-align:center;
+  }
+  .edu-card .deg{font-family:var(--display); font-weight:600; font-size:14px; margin-bottom:4px;}
+  .edu-card .sub{font-family:var(--mono); font-size:11px; color:var(--muted);}
+
+  /* ---------- Footer / Contact ---------- */
+  footer{padding:80px 0 50px; border-top:1px solid var(--line);}
+  .contact-title{
+    font-family:var(--display); font-size:clamp(26px,4vw,40px); font-weight:700; max-width:620px;
+    margin-bottom:28px;
+  }
+  .contact-title .accent{color:var(--teal);}
+  .contact-row{display:flex; flex-wrap:wrap; gap:16px; margin-bottom:50px;}
+  .contact-links{
+    display:flex; flex-wrap:wrap; gap:24px; font-family:var(--mono); font-size:13px;
+    color:var(--muted); padding-top:24px; border-top:1px solid var(--line);
+  }
+  .contact-links a:hover{color:var(--teal);}
+
+  @media (max-width:760px){
+    .hero-grid{grid-template-columns:1fr;}
+    .about-stats{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;}
+    .edu-grid{grid-template-columns:repeat(2,1fr);}
+    .nav-mobile-hide{display:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
 </head>
+<body class="locked">
 
-<body>
+<!-- ============ ACCESS GATE ============ -->
+<div id="gate">
+  <div class="gate-card">
+    <div class="gate-mark">RS · PORTFOLIO</div>
+    <h1>This portfolio is shared privately</h1>
+    <p>Enter the access code included with the resume you received.</p>
+    <input type="password" id="gate-input" placeholder="Access code" autocomplete="off">
+    <button onclick="checkGate()">View Portfolio</button>
+    <div class="gate-error" id="gate-error">Incorrect code — please try again.</div>
+  </div>
+</div>
 
-    <!-- NAVBAR -->
-    <nav>
-        <h2>Your Name</h2>
+<!-- ============ SITE ============ -->
+<div id="site">
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span> RANOO SISODIA</div>
+    <div class="nav-links nav-mobile-hide">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="resume.pdf" download>Download Résumé</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Data Analyst · Data Engineering · Web Development</div>
+      <h1 class="headline">I turn claims data and market feeds into <span class="accent">dashboards people actually act on.</span></h1>
+      <p class="hero-sub">I build the full path from raw ingestion to the screen a stakeholder looks at — ETL pipelines, validated data models, and the Tableau, Power BI, and Looker dashboards (plus the HTML/CSS front ends around them) that turn that data into a decision.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View Projects</a>
+        <a class="btn btn-ghost" href="#contact">Get In Touch</a>
+      </div>
+    </div>
+
+    <div class="dash-card">
+      <div class="dash-head">
+        <span>pipeline_monitor.live</span>
+        <span class="dash-live"><span class="pulse"></span> LIVE</span>
+      </div>
+      <div class="dash-stat-label" id="statLabel">MODEL PERFORMANCE — XGBOOST</div>
+      <div class="dash-stat-value" id="statValue">0.81 <span class="unit">AUC-ROC</span></div>
+      <svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path class="area" id="sparkArea" d=""/>
+        <path class="line" id="sparkLine" d=""/>
+      </svg>
+      <div class="dash-footer">
+        <span>SOURCE: HEALTHCARE CLAIMS ETL</span>
+        <span id="statTicker">01 / 03</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">About</div>
+      <h2 class="sec-title">Analytics background, engineer's habits</h2>
+    </div>
+    <div class="about-body">
+      <p>I work across healthcare and finance analytics, usually sitting at the point where messy source data has to become something a stakeholder can trust and act on. That means designing the ETL pipeline that moves it, validating it against reference data, and then building the dashboard — and often the web page around it — that makes the result usable.</p>
+      <p>I'm comfortable owning that whole path: SQL and Python for the pipeline and modeling work, Tableau/Power BI/Looker/QlikView for the reporting layer, and HTML/CSS for the internal tools and portals that tie it together. I run this work inside Agile/Scrum teams, as a Certified Scrum Master, from requirements through UAT and deployment.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box"><div class="num">0.81</div><div class="lbl">AUC-ROC, XGBoost risk model</div></div>
+      <div class="stat-box"><div class="num">30%</div><div class="lbl">Efficiency gain, ICU sepsis dashboard</div></div>
+      <div class="stat-box"><div class="num">20%</div><div class="lbl">Efficiency gain, program dashboards</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Experience</div>
+      <h2 class="sec-title">Where the data has come from</h2>
+    </div>
+    <div class="pipeline">
+
+      <div class="stage">
+        <div class="stage-head">
+          <div class="stage-role">Data Research Analyst — <span class="stage-org">NumPy Ninja</span></div>
+          <div class="stage-date">Apr 2024 – Present</div>
+        </div>
         <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
+          <li>Designed and maintained end-to-end ETL workflows from ingestion through reporting, monitoring production pipelines and resolving root-cause failures to keep data flowing.</li>
+          <li>Built Tableau, Power BI, and Looker dashboards for healthcare KPI tracking, including an ICU sepsis dashboard that improved operational efficiency by 30%.</li>
+          <li>Trained an XGBoost model on healthcare risk patterns, reaching an AUC-ROC of 0.81, and applied HIPAA-aligned hashing to anonymize sensitive records without losing analytical value.</li>
+          <li>Built and deployed a Streamlit application with custom HTML/CSS for real-time healthcare monitoring, and developed REST APIs in Postman for cross-system data access.</li>
+          <li>Ran delivery in Jira across two-week sprints, defining UAT scenarios and coordinating sign-off with business stakeholders.</li>
         </ul>
-    </nav>
+      </div>
 
-    <!-- HERO SECTION -->
-    <section class="hero">
-        <h1>Data Analyst | ETL Developer</h1>
-        <p>I build data pipelines, dashboards, and analytics solutions.</p>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about">
-        <h2>About Me</h2>
-        <p>
-            Data-focused professional with experience in ETL pipelines, SQL, and data visualization.
-        </p>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills">
-        <h2>Skills</h2>
+      <div class="stage">
+        <div class="stage-head">
+          <div class="stage-role">Data Analyst Intern &amp; Technical Instructor — <span class="stage-org">Thinkster Learning</span></div>
+          <div class="stage-date">May 2023 – Aug 2024</div>
+        </div>
         <ul>
-            <li>Python</li>
-            <li>SQL</li>
-            <li>Power BI</li>
-            <li>Tableau</li>
-            <li>ETL Pipelines</li>
+          <li>Analyzed student performance data with Python and SQL to inform instructional decisions, and published findings through HTML/CSS reporting pages.</li>
+          <li>Built Tableau dashboards that improved operational efficiency by 20% for program stakeholders.</li>
+          <li>Automated reporting pipelines with Python and API integrations, and designed A/B tests to evaluate program effectiveness.</li>
         </ul>
-    </section>
+      </div>
 
-    <!-- PROJECTS -->
-    <section id="projects">
-        <h2>Projects</h2>
-        <p>Projects coming soon...</p>
-    </section>
+      <div class="stage">
+        <div class="stage-head">
+          <div class="stage-role">Graduate Research Assistant — <span class="stage-org">Eastern University</span></div>
+          <div class="stage-date">Jan 2021 – Apr 2023</div>
+        </div>
+        <ul>
+          <li>Ran statistical analysis on healthcare and academic datasets in R and Python, building Tableau and QlikView dashboards to present findings to faculty.</li>
+          <li>Built HTML/CSS pages to present research visualizations, and translated technical results into recommendations for stakeholders.</li>
+        </ul>
+      </div>
 
-    <!-- CONTACT -->
-    <section id="contact">
-        <h2>Contact</h2>
-        <p>Email: your@email.com</p>
-    </section>
-<script src="script.js"></script>
-<button id="topBtn">↑</button>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Projects</div>
+      <h2 class="sec-title">Two full-path builds</h2>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-title">Healthcare Claims ETL &amp; Analytics Platform</div>
+          <div class="flow">
+            <span class="active">Ingest</span><span class="active">Validate</span><span class="active">Transform</span><span class="active">Load</span><span class="active">Visualize</span>
+          </div>
+        </div>
+        <p class="desc">An end-to-end pipeline pulling multi-source healthcare claims data — flat files, REST APIs, AWS S3 — through validation and HIPAA-compliant anonymization into a star-schema load in PostgreSQL and Snowflake, orchestrated on a schedule with Airflow. Dashboards in Tableau, Power BI, and Looker cover cost analysis, anomaly detection, and ICU KPI tracking, fronted by a responsive HTML/CSS landing page linking all of it for stakeholder access, with runbooks and UAT sign-off documented end to end.</p>
+        <div class="stack-badges">
+          <span class="badge">Airflow</span><span class="badge">PostgreSQL</span><span class="badge">Snowflake</span>
+          <span class="badge">AWS S3</span><span class="badge">Tableau</span><span class="badge">Power BI</span>
+          <span class="badge">Looker</span><span class="badge">HTML/CSS</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-title">Financial Risk Analytics &amp; Regulatory Reporting Platform</div>
+          <div class="flow">
+            <span class="active">Ingest</span><span class="active">Model</span><span>Validate</span><span class="active">Load</span><span class="active">Visualize</span>
+          </div>
+        </div>
+        <p class="desc">A risk analytics platform ingesting SEC EDGAR filings via BeautifulSoup/Selenium web scraping, market-data APIs, and CSV trade files into a SQL Server warehouse. SSIS packages and an SSAS OLAP cube support multi-dimensional risk analysis by credit tier, product, region, and time, feeding Excel and Power BI for slice-and-dice reporting. SPSS and R drive credit risk modeling and A/B testing, with regulatory dashboards in Looker and QlikView, an HTML/CSS reporting portal, and full phase documentation in Confluence.</p>
+        <div class="stack-badges">
+          <span class="badge">SQL Server</span><span class="badge">SSIS</span><span class="badge">SSAS OLAP</span>
+          <span class="badge">Power BI</span><span class="badge">SPSS</span><span class="badge">R</span>
+          <span class="badge">QlikView</span><span class="badge">Confluence</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Skills</div>
+      <h2 class="sec-title">Stack, by layer</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>ETL &amp; Data Engineering</h3>
+        <div class="skill-tags"><span>Pipeline design &amp; monitoring</span><span>Airflow</span><span>AWS S3</span><span>REST APIs / Postman</span><span>Data reconciliation</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Database &amp; Modeling</h3>
+        <div class="skill-tags"><span>PostgreSQL</span><span>Snowflake</span><span>SQL Server</span><span>Star schema design</span><span>HIPAA compliance</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>BI &amp; Visualization</h3>
+        <div class="skill-tags"><span>Tableau</span><span>Power BI</span><span>Looker</span><span>QlikView</span><span>AWS QuickSight</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Analytics &amp; ML</h3>
+        <div class="skill-tags"><span>XGBoost</span><span>A/B testing</span><span>Predictive modeling</span><span>Streamlit</span><span>Data anonymization</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Web Development</h3>
+        <div class="skill-tags"><span>HTML5 / CSS3</span><span>Flexbox / Grid</span><span>JavaScript basics</span><span>Bootstrap</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Querying &amp; Programming</h3>
+        <div class="skill-tags"><span>SQL</span><span>Python</span><span>R</span><span>BeautifulSoup</span><span>Excel (Pivot / VLOOKUP / Power Query)</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Delivery &amp; Methodology</h3>
+        <div class="skill-tags"><span>Agile / Scrum</span><span>Jira</span><span>SDLC</span><span>UAT coordination</span><span>Requirements gathering</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>DevOps</h3>
+        <div class="skill-tags"><span>Docker</span><span>GitHub Actions CI/CD</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Education &amp; Certifications</div>
+      <h2 class="sec-title">Credentials</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card"><div class="deg">BS</div><div class="sub">Computer Science</div></div>
+      <div class="edu-card"><div class="deg">MS</div><div class="sub">Electronics</div></div>
+      <div class="edu-card"><div class="deg">MS</div><div class="sub">Data Science</div></div>
+      <div class="edu-card"><div class="deg">CSM</div><div class="sub">Certified Scrum Master</div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="sec-eyebrow">Contact</div>
+    <h2 class="contact-title">Have a role in mind? <span class="accent">Let's talk about your data.</span></h2>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="mailto:rsisodia.analytics@gmail.com">Email Me</a>
+      <a class="btn btn-ghost" href="resume.pdf" download>Download Résumé</a>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:rsisodia.analytics@gmail.com">rsisodia.analytics@gmail.com</a>
+      <a href="tel:+12246377293">+1 (224) 637-7293</a>
+      <span>New Jersey, USA</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /#site -->
+
+<script>
+  // ---- Access gate ----
+  // NOTE: this is a lightweight visitor filter, not real security — anyone who views
+  // the page source can find the code. It's meant to keep the link from being casually
+  // browsed by people you didn't send it to, alongside your resume.
+  var ACCESS_CODE = "ranoo2026";
+
+  function checkGate(){
+    var val = document.getElementById('gate-input').value.trim();
+    if(val === ACCESS_CODE){
+      document.getElementById('gate').style.display = 'none';
+      document.body.classList.remove('locked');
+      var site = document.getElementById('site');
+      site.style.display = 'block';
+      site.classList.add('revealed');
+      initDash();
+    } else {
+      var err = document.getElementById('gate-error');
+      err.classList.add('show');
+      document.getElementById('gate-input').focus();
+    }
+  }
+  document.getElementById('gate-input').addEventListener('keydown', function(e){
+    if(e.key === 'Enter') checkGate();
+  });
+
+  // ---- Hero dashboard: rotating stat + sparkline ----
+  function initDash(){
+    var stats = [
+      {label:"MODEL PERFORMANCE — XGBOOST", value:"0.81", unit:"AUC-ROC", data:[20,24,22,30,28,35,33,40,38,45,50,48]},
+      {label:"ICU SEPSIS DASHBOARD", value:"30", unit:"% EFFICIENCY ↑", data:[10,14,13,18,22,20,26,30,28,34,38,42]},
+      {label:"PROGRAM DASHBOARD IMPACT", value:"20", unit:"% EFFICIENCY ↑", data:[15,16,20,18,24,22,28,26,32,30,36,34]}
+    ];
+    var idx = 0;
+    var label = document.getElementById('statLabel');
+    var value = document.getElementById('statValue');
+    var ticker = document.getElementById('statTicker');
+    var line = document.getElementById('sparkLine');
+    var area = document.getElementById('sparkArea');
+
+    function pathFor(data){
+      var w = 300, h = 70, max = Math.max.apply(null,data), min = Math.min.apply(null,data);
+      var step = w / (data.length - 1);
+      var pts = data.map(function(d,i){
+        var x = i*step;
+        var y = h - ((d-min)/(max-min || 1)) * (h-10) - 5;
+        return [x,y];
+      });
+      var line = "M " + pts.map(function(p){return p[0]+","+p[1];}).join(" L ");
+      var area = line + " L " + w + "," + h + " L 0," + h + " Z";
+      return {line:line, area:area};
+    }
+
+    function render(){
+      var s = stats[idx];
+      label.style.opacity = 0;
+      value.style.opacity = 0;
+      setTimeout(function(){
+        label.textContent = s.label;
+        value.innerHTML = s.value + ' <span class="unit">' + s.unit + '</span>';
+        var p = pathFor(s.data);
+        line.setAttribute('d', p.line);
+        area.setAttribute('d', p.area);
+        ticker.textContent = ('0'+(idx+1)).slice(-2) + ' / 0' + stats.length;
+        label.style.opacity = 1;
+        value.style.opacity = 1;
+      }, 250);
+      idx = (idx+1) % stats.length;
+    }
+    render();
+    setInterval(render, 3200);
+  }
+</script>
+
 </body>
 </html>
